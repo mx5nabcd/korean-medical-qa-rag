@@ -1,0 +1,6 @@
+experiment,top_k,prompt,archive_file,total,scorable,unscorable,correct,accuracy_pct
+baseline,0,number_only,1.csv,998,995,3,628,63.12
+rag,1,number_only,rag_8.csv,998,996,2,643,64.56
+rag,3,number_only,rag_6.csv,998,995,3,680,68.34
+rag,5,number_only,rag_7.csv,998,995,3,673,67.64
+rag,3,number_and_rationale,rag_5.csv,998,995,3,666,66.93
