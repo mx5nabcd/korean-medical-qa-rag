@@ -19,8 +19,7 @@ def paper_files(source: Path, split: str) -> list[Path]:
         raise ValueError(f"Unexpected JSON filename list for the paper {split} split. "
                          "Use the complete extracted internal medicine labeling archive.")
     if split == "train":
-        # The historical validation sample used no seed. Positions refer to the
-        # full list of basenames sorted above, starting at one.
+        # Positions in the study split are one-based indices into the sorted filenames.
         manifest = Path(__file__).with_name("train_holdout_positions.txt")
         holdout = set(map(int, manifest.read_text(encoding="ascii").split()))
         files = [path for index, path in enumerate(files, 1) if index not in holdout]
@@ -58,7 +57,7 @@ def prepare(source: Path, output: Path, split: str | None) -> int:
                 if not re.match(r"^\d+[\).]", item["answer"].strip()):
                     continue
             elif "?" in item["question"]:
-                # Apply the historical train rule only at an ASCII question mark.
+                # Strip answer choices following the first ASCII question mark.
                 item["question"] = item["question"].partition("?")[0] + "?"
                 item["answer"] = re.sub(r"^\d+\)\s*", "", item["answer"])
             with (staged / path.name).open("w", encoding="utf-8") as handle:

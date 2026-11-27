@@ -11,7 +11,7 @@ DEFAULT_EMBEDDING_MODEL = "dragonkue/BGE-m3-ko"
 
 
 def encode(model, texts: list[str], show_progress: bool = False):
-    # The original LangChain embedding wrapper replaced line breaks before encoding.
+    # Normalize line breaks consistently in document and query embeddings.
     return model.encode(
         [text.replace("\n", " ") for text in texts],
         normalize_embeddings=True,
